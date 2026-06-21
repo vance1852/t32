@@ -45,24 +45,24 @@ def generate_markdown_report(
     for result in results:
         lines.append(f"## 方案: {result.scheme_name or '未命名'}\n")
         lines.append(f"- **降雨事件**: {result.event_name}")
-        lines.append(f"- **总降雨量**: {result.total_rainfall_m3:.2f} m³")
-        lines.append(f"- **总下渗量**: {result.total_infiltration_m3:.2f} m³")
-        lines.append(f"- **总外排量**: {result.total_outflow_m3:.2f} m³")
-        lines.append(f"- **设施蓄存量**: {result.final_facility_storage_m3:.2f} m³")
-        lines.append(f"- **地表残留量**: {result.final_surface_water_m3:.2f} m³")
-        lines.append(f"- **水量守恒误差**: {result.balance_error_m3:.4f} m³ ({result.balance_error_pct:.4f}%)")
+        lines.append(f"- **总降雨量**: {result.total_rainfall_m3:.2f} m3")
+        lines.append(f"- **总下渗量**: {result.total_infiltration_m3:.2f} m3")
+        lines.append(f"- **总外排量**: {result.total_outflow_m3:.2f} m3")
+        lines.append(f"- **设施蓄存量**: {result.final_facility_storage_m3:.2f} m3")
+        lines.append(f"- **地表残留量**: {result.final_surface_water_m3:.2f} m3")
+        lines.append(f"- **水量守恒误差**: {result.balance_error_m3:.4f} m3 ({result.balance_error_pct:.4f}%)")
 
         if result.max_ponding_cell is not None:
             r, c = result.max_ponding_cell
             lines.append(f"- **最大积水格**: ({r},{c}), 水深 {result.max_ponding_depth_m:.4f} m")
 
-        lines.append(f"- **外排峰值**: {result.peak_outflow_m3_h:.4f} m³/h")
+        lines.append(f"- **外排峰值**: {result.peak_outflow_m3_h:.4f} m3/h")
         lines.append(f"- **峰现时间**: 第 {result.peak_outflow_hour} 小时")
 
         if result.peak_outflow_by_outlet:
             lines.append("  - 各排水口峰值:")
             for oid, vol in sorted(result.peak_outflow_by_outlet.items()):
-                lines.append(f"    - {oid}: {vol:.4f} m³/h")
+                lines.append(f"    - {oid}: {vol:.4f} m3/h")
 
         if baseline is not None and baseline is not result:
             red = result.peak_reduction_vs(baseline)
@@ -79,7 +79,7 @@ def generate_markdown_report(
 
     if len(results) > 1:
         lines.append("## 方案对比\n")
-        lines.append("| 方案 | 外排峰值(m³/h) | 峰现时间(h) | 削峰率(%) | 守恒误差(%) |")
+        lines.append("| 方案 | 外排峰值(m3/h) | 峰现时间(h) | 削峰率(%) | 守恒误差(%) |")
         lines.append("|------|---------------|------------|----------|------------|")
         for result in results:
             red = result.peak_reduction_vs(baseline) if baseline else 0.0
@@ -93,7 +93,7 @@ def generate_markdown_report(
         sorted_by_peak = sorted(results, key=lambda x: x.peak_outflow_m3_h)
         lines.append("### 削峰效果排序 (由优到劣)\n")
         for i, result in enumerate(sorted_by_peak, 1):
-            lines.append(f"{i}. **{result.scheme_name}** — 外排峰值 {result.peak_outflow_m3_h:.4f} m³/h")
+            lines.append(f"{i}. **{result.scheme_name}** — 外排峰值 {result.peak_outflow_m3_h:.4f} m3/h")
         lines.append("")
 
     report = "\n".join(lines)

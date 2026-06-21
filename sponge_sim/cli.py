@@ -83,11 +83,11 @@ def cmd_run(args: argparse.Namespace) -> None:
     result = simulate(grid, facilities, outlets, event, scheme_name=scheme_name)
 
     print(f"\n=== 方案: {result.scheme_name} | 降雨: {result.event_name} ===")
-    print(f"  总降雨: {result.total_rainfall_m3:.2f} m³")
-    print(f"  总下渗: {result.total_infiltration_m3:.2f} m³")
-    print(f"  总外排: {result.total_outflow_m3:.2f} m³")
-    print(f"  外排峰值: {result.peak_outflow_m3_h:.4f} m³/h (第{result.peak_outflow_hour}小时)")
-    print(f"  守恒误差: {result.balance_error_m3:.4f} m³ ({result.balance_error_pct:.4f}%)")
+    print(f"  总降雨: {result.total_rainfall_m3:.2f} m3")
+    print(f"  总下渗: {result.total_infiltration_m3:.2f} m3")
+    print(f"  总外排: {result.total_outflow_m3:.2f} m3")
+    print(f"  外排峰值: {result.peak_outflow_m3_h:.4f} m3/h (第{result.peak_outflow_hour}小时)")
+    print(f"  守恒误差: {result.balance_error_m3:.4f} m3 ({result.balance_error_pct:.4f}%)")
     if result.max_ponding_cell:
         r, c = result.max_ponding_cell
         print(f"  最大积水格: ({r},{c}) 水深 {result.max_ponding_depth_m:.4f} m")
@@ -197,6 +197,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
+    if sys.platform == "win32":
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     parser = build_parser()
     args = parser.parse_args()
     commands = {
