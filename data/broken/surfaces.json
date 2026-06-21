@@ -1,0 +1,19 @@
+{
+  "types": [
+    ["impervious", "impervious", "grass", "grass", "grass", "grass"],
+    ["grass", "grass", "grass", "grass", "grass", "grass"],
+    ["grass", "grass", "bioretention", "grass", "grass", "grass"],
+    ["grass", "concrete_paving", "grass", "rain_garden", "grass", "grass"],
+    ["grass", "swale", "swale", "swale", "grass", "grass"],
+    ["grass", "grass", "grass", "grass", "retention_pond", "grass"]
+  ],
+  "infiltration_rates": {
+    "impervious": 0.0,
+    "grass": 5.0,
+    "gravel": 15.0,
+    "bioretention": 40.0,
+    "rain_garden": 35.0,
+    "swale": 20.0,
+    "retention_pond": 2.0
+  }
+}

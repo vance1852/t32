@@ -1,0 +1,48 @@
+{
+  "facilities": [
+    {
+      "id": "bio_1",
+      "type": "bioretention",
+      "cells": [[2, 2]],
+      "capacity_m3": 50,
+      "overflow_to": [3, 2],
+      "status": "active"
+    },
+    {
+      "id": "rg_1",
+      "type": "rain_garden",
+      "cells": [[3, 3]],
+      "capacity_m3": 80,
+      "overflow_to": [4, 3],
+      "status": "active"
+    },
+    {
+      "id": "swale_1",
+      "type": "swale",
+      "cells": [
+        [4, 1],
+        [4, 2],
+        [4, 3]
+      ],
+      "capacity_m3": 100,
+      "overflow_to": [5, 3],
+      "status": "active"
+    },
+    {
+      "id": "pond_1",
+      "type": "retention_pond",
+      "cells": [[5, 4]],
+      "capacity_m3": 300,
+      "overflow_to": [5, 5],
+      "status": "active"
+    },
+    {
+      "id": "swale_2",
+      "type": "swale",
+      "cells": [[3, 1]],
+      "capacity_m3": 60,
+      "overflow_to": [4, 1],
+      "status": "active"
+    }
+  ]
+}

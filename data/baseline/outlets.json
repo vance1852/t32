@@ -1,0 +1,14 @@
+{
+  "outlets": [
+    {
+      "id": "outlet_main",
+      "cell": [5, 5],
+      "name": "主排水口"
+    },
+    {
+      "id": "outlet_west",
+      "cell": [5, 0],
+      "name": "西侧排水口"
+    }
+  ]
+}

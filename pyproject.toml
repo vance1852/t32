@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "sponge-sim"
+version = "1.0.0"
+description = "Sponge park stormwater simulation CLI"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+sponge-sim = "sponge_sim.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

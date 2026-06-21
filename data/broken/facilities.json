@@ -1,0 +1,31 @@
+{
+  "facilities": [
+    {
+      "id": "bio_1",
+      "type": "bioretention",
+      "cells": [[2, 2]],
+      "capacity_m3": 50,
+      "overflow_to": [3, 2],
+      "status": "active"
+    },
+    {
+      "id": "rg_1",
+      "type": "rain_garden",
+      "cells": [[3, 3]],
+      "overflow_to": [4, 3],
+      "status": "active"
+    },
+    {
+      "id": "swale_1",
+      "type": "swale",
+      "cells": [
+        [4, 1],
+        [4, 2],
+        [4, 3]
+      ],
+      "capacity_m3": 100,
+      "overflow_to": [5, 3],
+      "status": "active"
+    }
+  ]
+}
